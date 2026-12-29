@@ -127,3 +127,34 @@ h1,h2 { font-family:var(--serif); font-weight:400; }
   .field-globe-caption { padding-inline:10px; }
   .field-globe-places button { padding-inline:7px; }
 }
+
+.work-intro { max-width:62ch; margin:-5px 0 19px; color:var(--muted); font-size:1rem; }
+.work-carousel [hidden] { display:none; }
+.work-picker { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.work-picker button,.work-controls button {
+  min-height:44px; padding:7px 11px; border:1px solid var(--line); border-radius:2px;
+  color:var(--ink); background:transparent; font:500 .875rem/1.25 var(--sans); cursor:pointer;
+}
+.work-picker button:hover,.work-controls button:hover { border-color:var(--accent); }
+.work-picker button[aria-pressed="true"] { color:#fff; background:var(--accent); border-color:var(--accent); }
+.work-case { margin:0 0 14px; padding:clamp(18px,3.3vw,34px); min-width:0; border:1px solid var(--line); background:#fff; }
+.work-case-source { font-size:.875rem; color:var(--muted); }
+.work-case h3 { max-width:26ch; margin:8px 0 20px; font:400 clamp(25px,3vw,36px)/1.16 var(--serif); letter-spacing:-.025em; }
+.work-case-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.work-case-details > div { padding:12px 14px; border-top:1px solid var(--line); }
+.work-case-details > div:first-child { border-color:#9daea0; background:#f1f4f0; }
+.work-case-details h4 { margin-bottom:4px; font-size:.875rem; font-weight:600; }
+.work-case-details p { color:#454842; font-size:1rem; line-height:1.6; }
+.work-carousel[data-ready] .work-cases { display:grid; touch-action:pan-y pinch-zoom; }
+.work-carousel[data-ready] .work-case { grid-area:1/1; margin:0; }
+.work-carousel[data-ready] .work-case[aria-hidden="true"] { visibility:hidden; }
+.work-controls { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; margin-top:12px; }
+.work-controls button:first-child { justify-self:start; }
+.work-controls button[data-work-next] { justify-self:end; }
+.work-controls [data-work-count] { color:var(--muted); font-size:.875rem; font-variant-numeric:tabular-nums; }
+.work-announcement { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width:670px) {
+  .work-case-details { grid-template-columns:minmax(0,1fr); gap:9px; }
+  .work-case-details > div { padding:10px 0; }
+  .work-case-details > div:first-child { padding:10px 12px; }
+}
